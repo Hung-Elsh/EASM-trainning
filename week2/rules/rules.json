@@ -904,7 +904,7 @@
       "when": [
         {
           "op": "any_script_ran",
-          "scripts": "snmp-sysdescr"
+          "scripts": ["snmp-sysdescr"]
         }
       ]
     }

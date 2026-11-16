@@ -14,3 +14,6 @@ paused.conf
 
 # Third-party document, kept local
 *.docx
+
+# Java port: lives in its own repo
+EASM/
