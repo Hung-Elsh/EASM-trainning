@@ -17,3 +17,6 @@ paused.conf
 
 # Java port: lives in its own repo
 EASM/
+
+# Local assistant config, not shared
+CLAUDE.md
