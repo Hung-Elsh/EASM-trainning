@@ -2,6 +2,7 @@
 #   .venv/bin/python webapp/app.py
 import os
 import sys
+import ipaddress
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -73,6 +74,23 @@ def api_findings():
 @app.get("/api/score")
 def api_score():
     return jsonify(results.score(results.load_results()))
+
+@app.errorhandler(results.NoEnrichedResultsError)
+def no_enriched(exc):
+    return error("No enriched results yet: run week 3's enrich.py first", 503)
+
+@app.get("/api/enriched-findings")
+def api_enrich():
+    ip = request.args.get("ip")
+    if ip is not None:
+        try:
+            ipaddress.ip_address(ip)
+        except ValueError:
+            return error("Invalid Ip", 400)
+    view = results.enriched_view(results.load_enriched(), ip)
+    if ip and not view["hosts"]:
+        return error("No enriched results for that host", 404)
+    return jsonify(view)
 
 
 if __name__ == "__main__":

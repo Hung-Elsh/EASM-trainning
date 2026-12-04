@@ -8,9 +8,12 @@ CONFIDENCES = ["confirmed", "likely", "version-only"]
 WEIGHTS = {"critical": 25, "high": 10, "medium": 4, "low": 1, "info": 0}
 
 DEFAULT_PATH = Path(__file__).resolve().parents[1] / "scans" / "pipeline_result.json"
-
+DEFAULT_ENRICHED_PATH = Path(__file__).resolve().parents[2] / "week3" / "scans" / "enriched_result.json"
 
 class NoResultsError(Exception):
+    pass
+
+class NoEnrichedResultsError(Exception):
     pass
 
 
@@ -165,3 +168,29 @@ def score(data):
         "weights": dict(WEIGHTS),
         "hosts": hosts,
     }
+
+
+def load_enriched():
+    path = os.environ.get("ENRICHED_FILE") or str(DEFAULT_ENRICHED_PATH)
+    try:
+        with open(path) as f:
+            enriched = json.load(f)
+    except (OSError, ValueError):
+        raise NoEnrichedResultsError("enrich results file missing or not valid JSON")
+    if not isinstance(enriched, dict):
+        raise NoEnrichedResultsError("enrich results file has the wrong shape")
+    return enriched
+
+def enriched_view(data, ip=None):
+    hosts = []
+    
+    outside_findings = data.get("outside_findings", [])
+    for h in data.get("hosts", []):
+        if ip and ip != h["ip"]:
+            continue
+        h = dict(h)
+        h["outside_findings"] = [outside_finding for outside_finding in outside_findings if outside_finding["ip"] == h["ip"]]
+        hosts.append(h)
+    return {"today": data.get("today"), "lab_generated_at": data.get("lab_generated_at"), "hosts": hosts,
+            "rejected": len(data.get("rejected", []))}
+     
