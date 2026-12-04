@@ -1,0 +1,4 @@
+Migration notes (lab only)
+- Old portal moved to the new host. Turn this box off after March 2025.
+- DB admin UI is on db.seclab.test:8080 (Adminer).
+- Redis on this box has no password; only the portal used it.

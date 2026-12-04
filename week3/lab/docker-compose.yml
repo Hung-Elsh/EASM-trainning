@@ -1,0 +1,67 @@
+# SecLab week 3 targets: two more "hosts" on the Windows laptop, each on its own IP.
+# INTENTIONALLY MISCONFIGURED. Only run them while the Windows Firewall rules limit these
+# ports to Kali (192.168.1.249): week 2's firewall.ps1 already covers every port used here.
+#
+# Each port is published on ONE address, so each IP looks like a separate machine.
+# Needs the extra IPs first (add-lab-ips.ps1). Start: docker compose up -d   Stop: docker compose down
+name: seclab-week3
+
+services:
+  # ---------------- 192.168.1.251: a forgotten staging box ----------------
+
+  # Old nginx (1.18.0) with a version banner, directory listing, a leaked .env and a config backup
+  staging-web:
+    image: nginx:1.18.0
+    ports:
+      - "192.168.1.251:80:80"
+    volumes:
+      - ./staging/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./staging/html:/usr/share/nginx/html:ro
+    restart: "no"
+
+  # Redis with no password and protected mode off
+  staging-redis:
+    image: redis:6.2
+    command: redis-server --protected-mode no
+    ports:
+      - "192.168.1.251:6379:6379"
+    restart: "no"
+
+  # SSH with password login deploy/deploy. On 2222: Windows' own OpenSSH holds port 22 on every IP
+  staging-ssh:
+    image: linuxserver/openssh-server:latest
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - PASSWORD_ACCESS=true
+      - USER_NAME=deploy
+      - USER_PASSWORD=deploy
+    ports:
+      - "192.168.1.251:2222:2222"
+    restart: "no"
+
+  # ---------------- 192.168.1.252: a database host ----------------
+
+  # PostgreSQL 13 with "trust" auth: any password is accepted
+  db-postgres:
+    image: postgres:13
+    environment:
+      - POSTGRES_HOST_AUTH_METHOD=trust
+    ports:
+      - "192.168.1.252:5432:5432"
+    restart: "no"
+
+  # MongoDB 4.4 with no authentication
+  db-mongo:
+    image: mongo:4.4
+    ports:
+      - "192.168.1.252:27017:27017"
+    restart: "no"
+
+  # Adminer: a database admin web UI left reachable. It has a login form, so week 2's
+  # "admin-panel-no-login" rule won't match: see whether your classifier notices it at all
+  db-adminer:
+    image: adminer:4.8.1
+    ports:
+      - "192.168.1.252:8080:8080"
+    restart: "no"

@@ -1,0 +1,98 @@
+# Pins every week 2 target to 192.168.1.250, so the new lab IPs (.251, .252) don't answer with
+# week 2's services too. Week 2's own compose file stays unchanged.
+# GENERATED from week2/lab/targets/docker-compose.yml: regenerate if week 2's ports change.
+# Needs Docker Compose 2.24+ for "!override". On Windows, from $HOME\seclab-targets:
+#   docker compose -f docker-compose.yml -f ..\seclab-week3\week2-pin-250.override.yml up -d
+services:
+  web:
+    ports: !override
+      - "192.168.1.250:80:80"
+      - "192.168.1.250:443:443"
+      - "192.168.1.250:8443:8443"
+  api:
+    ports: !override
+      - "192.168.1.250:8080:8080"
+  redis:
+    ports: !override
+      - "192.168.1.250:6379:6379"
+  elasticsearch:
+    ports: !override
+      - "192.168.1.250:9200:9200"
+  smtp:
+    ports: !override
+      - "192.168.1.250:25:1025"
+  dvwa:
+    ports: !override
+      - "192.168.1.250:8081:80"
+  juice-shop:
+    ports: !override
+      - "192.168.1.250:3000:3000"
+  vulnshop:
+    ports: !override
+      - "192.168.1.250:8000:8000"
+  apache:
+    ports: !override
+      - "192.168.1.250:8082:80"
+  tomcat:
+    ports: !override
+      - "192.168.1.250:8888:8080"
+      - "192.168.1.250:8009:8009"
+  mysql:
+    ports: !override
+      - "192.168.1.250:3306:3306"
+  postgres:
+    ports: !override
+      - "192.168.1.250:5432:5432"
+  mongo:
+    ports: !override
+      - "192.168.1.250:27017:27017"
+  memcached:
+    ports: !override
+      - "192.168.1.250:11211:11211"
+      - "192.168.1.250:11211:11211/udp"
+  ftp:
+    ports: !override
+      - "192.168.1.250:21:21"
+      - "192.168.1.250:30000-30009:30000-30009"
+  prometheus:
+    ports: !override
+      - "192.168.1.250:9090:9090"
+  dns:
+    ports: !override
+      - "192.168.1.250:53:53"
+      - "192.168.1.250:53:53/udp"
+  mail:
+    ports: !override
+      - "192.168.1.250:110:3110"
+      - "192.168.1.250:143:3143"
+      - "192.168.1.250:465:3465"
+      - "192.168.1.250:587:3025"
+      - "192.168.1.250:993:3993"
+      - "192.168.1.250:995:3995"
+  telnet:
+    ports: !override
+      - "192.168.1.250:23:23"
+  ssh:
+    ports: !override
+      - "192.168.1.250:2222:2222"
+  ntp:
+    ports: !override
+      - "192.168.1.250:123:123/udp"
+  snmp:
+    ports: !override
+      - "192.168.1.250:161:161/udp"
+  mocks:
+    ports: !override
+      - "192.168.1.250:2375:2375"
+      - "192.168.1.250:2376:2376"
+      - "192.168.1.250:2379:2379"
+      - "192.168.1.250:5900:5900"
+      - "192.168.1.250:6443:6443"
+      - "192.168.1.250:9000:9000"
+      - "192.168.1.250:10250:10250"
+  mssql:
+    ports: !override
+      - "192.168.1.250:1433:1433"
+  rdp:
+    ports: !override
+      - "192.168.1.250:3389:3389"

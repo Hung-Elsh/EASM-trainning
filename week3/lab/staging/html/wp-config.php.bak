@@ -1,0 +1,8 @@
+<?php
+// Old WordPress config left behind after the migration (lab only: values are fake)
+define( 'DB_NAME', 'portal_wp' );
+define( 'DB_USER', 'wp_admin' );
+define( 'DB_PASSWORD', 'wp-lab-password-2025' );
+define( 'DB_HOST', 'db.seclab.test' );
+define( 'AUTH_KEY', 'lab-fake-auth-key' );
+$table_prefix = 'wp_';
