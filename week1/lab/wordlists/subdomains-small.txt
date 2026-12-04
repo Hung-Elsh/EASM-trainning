@@ -17,3 +17,7 @@ gitlab
 backup
 kali
 win
+legacy
+beta
+db
+sql
