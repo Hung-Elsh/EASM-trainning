@@ -20,3 +20,6 @@ EASM/
 
 # Local assistant config, not shared
 CLAUDE.md
+
+# Week 3 enrich output (recreated by enrich.py)
+week3/scans/

@@ -1,0 +1,7 @@
+{
+  "status": 429,
+  "headers": {
+    "Retry-After": "3600"
+  },
+  "body": "{\"error\": \"Rate limit reached. Please wait before trying again.\"}"
+}

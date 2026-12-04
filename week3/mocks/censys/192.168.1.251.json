@@ -1,0 +1,4 @@
+{
+  "status": 200,
+  "body": "{\"result\": {\"resource\": {\"ip\": \"192.168.1.251\", \"services\": [{\"port\": 11211, \"protocol\": \"MEMCACHED\", \"transport_protocol\": \"UDP\", \"scan_time\": \"2026-11-20T09:00:00Z\"}, {\"port\": 80, \"protocol\": \"HTTP\", \"transport_protocol\": \"TCP\", \"software\": [{\"vendor\": \"f5\", \"product\": \"nginx\", \"version\": \"1.18.0\"}], \"scan_time\": \"2026-11-30T10:00:00Z\"}]}}}"
+}

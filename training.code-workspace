@@ -5,6 +5,12 @@
 		},
 		{
 			"path": "week2"
+		},
+		{
+			"path": "EASM"
+		},
+		{
+			"path": "week3"
 		}
 	],
 	"settings": {}

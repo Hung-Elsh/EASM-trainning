@@ -1,0 +1,4 @@
+{
+  "status": 200,
+  "body": "{\"result\": {\"resource\": {\"ip\": \"192.168.1.252\", \"services\": [{\"port\": 3389, \"protocol\": \"RDP\", \"transport_protocol\": \"TCP\", \"scan_time\": \"2026-10-20T16:45:00Z\"}, {\"port\": 5432, \"protocol\": \"POSTGRES\", \"transport_protocol\": \"TCP\", \"software\": [{\"vendor\": \"postgresql\", \"product\": \"postgresql\", \"version\": \"13.16\"}], \"scan_time\": \"2026-11-29T05:00:00Z\"}]}}}"
+}

@@ -1,0 +1,4 @@
+{
+  "status": 200,
+  "body": "{\"code\": 60000, \"message\": \"success\", \"total\": 1, \"query\": \"ip=\\\"192.168.1.252\\\"\", \"data\": [{\"ip\": \"192.168.1.252\", \"port\": 1433, \"protocol\": \"tcp\", \"service\": \"ms-sql-s\", \"product\": \"Microsoft SQL Server\", \"version\": \"2019\", \"update_time\": \"2026-11-30T07:20:00\"}]}"
+}

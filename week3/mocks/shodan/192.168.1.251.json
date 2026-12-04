@@ -1,0 +1,4 @@
+{
+  "status": 200,
+  "body": "{\"ip_str\": \"192.168.1.251\", \"ports\": [80, 6379], \"data\": [{\"port\": 80, \"transport\": \"tcp\", \"product\": \"nginx\", \"version\": \"1.18.0\", \"timestamp\": \"2026-11-30T14:05:00.000000\", \"data\": \"HTTP/1.1 200 OK\\r\\nServer: nginx/1.18.0\\r\\n\"}, {\"port\": 6379, \"transport\": \"tcp\", \"product\": \"Redis key-value store\", \"version\": \"6.2.14\", \"timestamp\": \"2026-11-28T08:30:00.000000\", \"data\": \"redis_version:6.2.14\\r\\n\"}]}"
+}

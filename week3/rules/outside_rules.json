@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "about": "Exposure rules for OUTSIDE data (Shodan, Censys, ZoomEye). Outside records only show that a port was reachable, so every rule is 'likely' and keyed on port + protocol. Ids reuse week 2's rule id when the meaning is the same, so one exposure has one name across every source.",
+  "rules": [
+    {"id": "telnet-exposed",        "port": 23,    "protocol": "tcp", "severity": "high",   "title": "Telnet reachable",                   "remediation": "Disable Telnet; use SSH"},
+    {"id": "ajp-exposed",           "port": 8009,  "protocol": "tcp", "severity": "high",   "title": "AJP connector reachable",           "remediation": "Disable the AJP connector or bind it to localhost"},
+    {"id": "smb-exposed",           "port": 445,   "protocol": "tcp", "severity": "high",   "title": "SMB reachable",                     "remediation": "Block 445 at the edge; never expose SMB to the internet"},
+    {"id": "docker-api-exposed",    "port": 2375,  "protocol": "tcp", "severity": "high",   "title": "Docker API (plain HTTP) reachable", "remediation": "Close 2375; use the local socket or TLS on 2376 with client certs"},
+    {"id": "rdp-exposed",           "port": 3389,  "protocol": "tcp", "severity": "medium", "title": "RDP reachable",                     "remediation": "Put RDP behind a VPN or gateway; enable NLA"},
+    {"id": "vnc-exposed",           "port": 5900,  "protocol": "tcp", "severity": "medium", "title": "VNC reachable",                     "remediation": "Put VNC behind a VPN or SSH tunnel; require a password"},
+    {"id": "mssql-exposed",         "port": 1433,  "protocol": "tcp", "severity": "medium", "title": "SQL Server reachable",              "remediation": "Block 1433 from outside; allow only app servers"},
+    {"id": "mysql-exposed",         "port": 3306,  "protocol": "tcp", "severity": "medium", "title": "MySQL reachable",                   "remediation": "Block 3306 from outside; bind to a private interface"},
+    {"id": "postgres-exposed",      "port": 5432,  "protocol": "tcp", "severity": "medium", "title": "PostgreSQL reachable",              "remediation": "Block 5432 from outside; restrict pg_hba.conf"},
+    {"id": "redis-exposed",         "port": 6379,  "protocol": "tcp", "severity": "medium", "title": "Redis reachable",                   "remediation": "Bind Redis to a private interface and enable requirepass or ACLs"},
+    {"id": "mongodb-exposed",       "port": 27017, "protocol": "tcp", "severity": "medium", "title": "MongoDB reachable",                 "remediation": "Block 27017 from outside; enable authorization"},
+    {"id": "elasticsearch-exposed", "port": 9200,  "protocol": "tcp", "severity": "medium", "title": "Elasticsearch reachable",           "remediation": "Block 9200 from outside; enable security"},
+    {"id": "memcached-exposed",     "port": 11211, "protocol": "tcp", "severity": "medium", "title": "Memcached reachable",               "remediation": "Bind Memcached to localhost or a private interface"},
+    {"id": "memcached-udp",         "port": 11211, "protocol": "udp", "severity": "medium", "title": "Memcached UDP reachable",           "remediation": "Disable UDP (-U 0); it is used for DDoS amplification"},
+    {"id": "snmp-exposed",          "port": 161,   "protocol": "udp", "severity": "medium", "title": "SNMP reachable",                    "remediation": "Block 161/udp from outside; use SNMPv3"},
+    {"id": "ftp-exposed",           "port": 21,    "protocol": "tcp", "severity": "low",    "title": "FTP reachable",                     "remediation": "Replace FTP with SFTP"}
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "status": 200,
+  "body": "{\"ip_str\": \"192.168.1.250\", \"ports\": [21, 3389], \"data\": [{\"port\": 3389, \"transport\": \"tcp\", \"product\": \"Remote Desktop Protocol\", \"timestamp\": \"2026-12-01T06:12:44.120000\", \"data\": \"Remote Desktop Protocol\\n\"}, {\"port\": 21, \"transport\": \"tcp\", \"product\": \"pyftpdlib\", \"version\": \"2.2.0\", \"timestamp\": \"2026-11-29T22:40:10.000000\", \"data\": \"220 pyftpdlib 2.2.0 ready.\\r\\n\"}]}"
+}
