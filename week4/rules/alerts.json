@@ -1,0 +1,20 @@
+{
+  "flap_days": 3,
+  "sensitive_banners": ["login", "admin", "vpn", "phpmyadmin", "adminer", "jenkins", "dashboard", "sign in"],
+  "rules": [
+    {"id": "unauth-db", "events": ["finding.new", "finding.escalated"], "level": "high",
+     "finding_rules": ["mysql-empty-password", "redis-no-auth", "mongodb-no-auth", "memcached-no-auth",
+                       "elasticsearch-no-auth", "etcd-no-auth"]},
+    {"id": "new-host-high-finding", "events": ["finding.new"], "level": "high",
+     "on_new_host": true, "min_severity": "high"},
+    {"id": "expired-tls-sensitive", "events": ["finding.new"], "level": "high",
+     "finding_rules": ["tls-cert-expired"], "sensitive_banner": true},
+    {"id": "expired-tls", "events": ["finding.new"], "level": "medium",
+     "finding_rules": ["tls-cert-expired"]},
+    {"id": "name-moved", "events": ["name.moved"], "level": "high"},
+    {"id": "new-asset", "events": ["host.new", "name.new"], "level": "medium"},
+    {"id": "host-unreachable", "events": ["host.unreachable"], "level": "info"},
+    {"id": "host-recovered", "events": ["host.recovered"], "level": "info"},
+    {"id": "finding-resolved", "events": ["finding.resolved"], "level": "info"}
+  ]
+}
