@@ -23,3 +23,6 @@ CLAUDE.md
 
 # Week 3 enrich output (recreated by enrich.py)
 week3/scans/
+
+# Week 4 collector data: snapshots, alert state and the lock (real host details, recreated by each run)
+week4/data/
