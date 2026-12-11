@@ -1,0 +1,36 @@
+# EASM collector: one scan of the lab, then a snapshot, a diff and alerts (week4/scripts/python/collector_main.py).
+# Install: see README.md in this folder. Runs as elliot, not root: only the two raw-socket capabilities are granted.
+[Unit]
+Description=EASM collector: scan the lab, save a snapshot, send alerts
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=elliot
+Group=elliot
+WorkingDirectory=/home/elliot/Projects/Security/training/week4
+ExecStart=/home/elliot/Projects/Security/training/week2/.venv/bin/python scripts/python/collector_main.py
+# Exit codes: 0 ok, 1 failed, 2 partial (a host errored), 3 skipped (another run holds the lock), 4 refused (scope).
+# A skipped run is normal. A partial run stays a failure so it shows in "systemctl --failed".
+SuccessExitStatus=3
+TimeoutStartSec=2h
+Nice=10
+
+# masscan and nmap -sS/-sU need raw sockets. nmap only uses them when it is root or told it is privileged.
+AmbientCapabilities=CAP_NET_RAW CAP_NET_ADMIN
+CapabilityBoundingSet=CAP_NET_RAW CAP_NET_ADMIN
+Environment=NMAP_PRIVILEGED=1
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+
+# Hardening: read-only everywhere except the collector's data and the week 2 scan files.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/elliot/Projects/Security/training/week4/data /home/elliot/Projects/Security/training/week2/scans
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK AF_PACKET

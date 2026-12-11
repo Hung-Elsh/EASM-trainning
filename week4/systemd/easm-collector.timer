@@ -1,0 +1,12 @@
+# Starts easm-collector.service once a day. Persistent=true runs a missed run after boot.
+[Unit]
+Description=Run the EASM collector every day
+
+[Timer]
+OnCalendar=*-*-* 10:00
+RandomizedDelaySec=15m
+Persistent=true
+Unit=easm-collector.service
+
+[Install]
+WantedBy=timers.target
