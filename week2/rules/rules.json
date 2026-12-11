@@ -685,6 +685,19 @@
       ]
     },
     {
+      "id": "web-cms-outdated",
+      "severity": "high",
+      "title": "WordPress 4.x is years past its security support",
+      "confidence": "version-only",
+      "remediation": "Upgrade WordPress, its plugins and themes to supported versions, or take the site down",
+      "when": [
+        {
+          "op": "script_ran",
+          "script": "probe:wordpress-4"
+        }
+      ]
+    },
+    {
       "id": "ajp-exposed",
       "severity": "high",
       "title": "AJP connector reachable from the network",

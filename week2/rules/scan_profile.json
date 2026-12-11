@@ -58,6 +58,7 @@
     {"id": "docker-api", "method": "GET", "path": "/version", "status": 200, "contains": "ApiVersion"},
     {"id": "kubernetes-api", "method": "GET", "path": "/version", "status": 200, "contains": "gitVersion"},
     {"id": "kubelet", "method": "GET", "path": "/pods", "status": 200, "contains": "PodList"},
-    {"id": "etcd", "method": "GET", "path": "/v2/keys", "status": 200, "contains": "\"node\""}
+    {"id": "etcd", "method": "GET", "path": "/v2/keys", "status": 200, "contains": "\"node\""},
+    {"id": "wordpress-4", "method": "GET", "path": "/", "status": 200, "contains": "content=\"WordPress 4."}
   ]
 }
