@@ -190,6 +190,24 @@ docker compose down
 ```
 Don't leave vulnerable targets running when you're not using them. Add `--profile heavy` if you started that profile. The services use `restart: "no"`, so they won't come back by themselves after a reboot.
 
+Most training works from the saved scan data, so the targets stay stopped by default. Start them only for a real scan (the pipeline, or the week 4 collector).
+
+### Starting them again later
+After a stop or a Windows reboot (PowerShell, as your user; in cmd use `%USERPROFILE%` for `$HOME`):
+```powershell
+# week 2, pinned to .250 once week 3 is set up (before week 3: plain "docker compose up -d")
+cd $HOME\seclab-targets
+docker compose -f docker-compose.yml -f ..\seclab-week3\week2-pin-250.override.yml up -d
+docker compose -f docker-compose.yml -f ..\seclab-week3\week2-pin-250.override.yml up -d --force-recreate ntp telnet
+
+# week 3 targets (.251 and .252)
+cd $HOME\seclab-week3
+docker compose up -d
+```
+`ntp` and `telnet` exit right after a restart, because their start commands only work on a fresh container: chronyd finds its old pid file, and `adduser admin` finds the user it already made. `--force-recreate` gives them a new container. Check with `docker ps -a --filter status=exited` (it should list nothing).
+
+To stop them again without removing them: the same two `cd` lines with `docker compose ... stop`.
+
 ## Week 2 assignments (your work)
 1. **Pipeline:** read `week1/scans/subdomains.json` → unique in-scope IPs → masscan → Nmap `-sV` on only the ports masscan found. Your `scan_open_ports()` is the start of this.
 2. **NSE:** collect HTTP headers, TLS facts (issuer, expiry, protocols, cipher grade) and banners.
