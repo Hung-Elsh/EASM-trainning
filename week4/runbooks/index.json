@@ -1,0 +1,20 @@
+{
+  "web-missing-security-headers": "headers.md#web-missing-security-headers",
+  "tls-cert-expired": "tls.md#tls-cert-expired",
+  "redis-no-auth": "db-exposure.md#redis-no-auth",
+  "tls-missing-hsts": "headers.md#tls-missing-hsts",
+  "web-version-disclosure": "headers.md#web-version-disclosure",
+  "web-cors-wildcard": "headers.md#web-cors-wildcard",
+  "web-cookie-no-httponly": "headers.md#web-cookie-no-httponly",
+  "tls-cert-self-signed": "tls.md#tls-cert-self-signed",
+  "tls-old-protocol": "tls.md#tls-old-protocol",
+  "tls-weak-ciphers": "tls.md#tls-weak-ciphers",
+  "mysql-empty-password": "db-exposure.md#mysql-empty-password",
+  "mongodb-no-auth": "db-exposure.md#mongodb-no-auth",
+  "memcached-udp": "db-exposure.md#memcached-udp",
+  "elasticsearch-no-auth": "db-exposure.md#elasticsearch-no-auth",
+  "postgres-exposed": "db-exposure.md#postgres-exposed",
+  "mssql-exposed": "db-exposure.md#mssql-exposed",
+  "etcd-no-auth": "db-exposure.md#etcd-no-auth",
+  "memcached-no-auth": "db-exposure.md#memcached-no-auth"
+}
