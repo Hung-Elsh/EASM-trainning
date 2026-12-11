@@ -39,6 +39,30 @@
         </figure>
       </section>
 
+      <section class="monitor" aria-label="Monitor">
+        <h2>Monitor <span class="count" id="monitor-meta"></span></h2>
+        <p id="monitor-note" class="note" hidden></p>
+        <div id="monitor-body" class="monitor-grid">
+          <section class="card" aria-label="New assets">
+            <h3 class="card-title">New since the baseline</h3>
+            <div id="new-assets"></div>
+          </section>
+          <figure class="card">
+            <figcaption>Score by host (latest run)</figcaption>
+            <div class="chart-box short"><canvas id="chart-host-score" role="img" aria-label="Score by host in the latest run"></canvas></div>
+            <p id="host-unmeasured" class="muted" hidden></p>
+          </figure>
+          <figure class="card wide">
+            <figcaption>Score over time <span class="count">(100 = no findings; a gap = not measured)</span></figcaption>
+            <div class="chart-box"><canvas id="chart-trend" role="img" aria-label="Score over time, total and per host"></canvas></div>
+            <details class="table-view">
+              <summary>Show as table</summary>
+              <div class="table-scroll"><table id="trend-table"><thead></thead><tbody></tbody></table></div>
+            </details>
+          </figure>
+        </div>
+      </section>
+
       <section class="card" aria-label="Findings">
         <h2>Findings <span class="count" id="findings-count"></span></h2>
         <div class="filters">
@@ -58,7 +82,7 @@
         <div class="table-scroll findings-scroll">
           <table id="findings-table">
             <thead>
-              <tr><th>Severity</th><th>Port</th><th>Title</th><th>Evidence</th><th>Confidence</th><th>Remediation</th></tr>
+              <tr><th>Severity</th><th>Port</th><th>Title</th><th>Evidence</th><th>Confidence</th><th>Remediation</th><th>Runbook</th></tr>
             </thead>
             <tbody></tbody>
           </table>
