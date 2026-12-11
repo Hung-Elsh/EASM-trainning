@@ -1,0 +1,13 @@
+# SecLab week 4 (capstone): a forgotten marketing site with an old CMS, on a NEW IP with NO DNS name.
+# Only an IP sweep can find it. The page is static HTML that claims to be WordPress 4.7.1: nothing runs.
+# Needs 192.168.1.253 first (add-capstone-ip.ps1). Start: docker compose up -d   Stop: docker compose down
+name: seclab-week4
+
+services:
+  legacy-cms:
+    image: nginx:1.18.0
+    ports:
+      - "192.168.1.253:80:80"
+    volumes:
+      - ./legacy-cms:/usr/share/nginx/html:ro
+    restart: "no"

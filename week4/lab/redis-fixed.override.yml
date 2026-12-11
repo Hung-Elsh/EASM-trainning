@@ -1,0 +1,7 @@
+# The capstone fix for week 3's staging-redis: a password and protected mode back on.
+# Use it with week 3's compose file, from $HOME\seclab-week3, with the password in the environment:
+#   $env:STAGING_REDIS_PASSWORD = "<a long random value>"
+#   docker compose -f docker-compose.yml -f ..\seclab-week4\redis-fixed.override.yml up -d staging-redis
+services:
+  staging-redis:
+    command: redis-server --protected-mode yes --requirepass "${STAGING_REDIS_PASSWORD:?set STAGING_REDIS_PASSWORD first}"
